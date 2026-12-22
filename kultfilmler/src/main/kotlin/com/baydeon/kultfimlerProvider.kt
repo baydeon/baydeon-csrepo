@@ -4,7 +4,7 @@ import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
 import java.net.URLEncoder
 
-class kultfimlerProvider : MainAPI() {
+class KultfilmlerProvider : MainAPI() {
     override var mainUrl = "https://kultfilmler.net"
     override var name = "kultfilmler"
     override var lang = "tr"
@@ -21,8 +21,7 @@ class kultfimlerProvider : MainAPI() {
         "romantik-filmleri-izle" to "Romantik",
         "savas-filmleri-izle" to "Savaş",
         "tarih-filmleri-izle" to "Tarih",
-        "western-filmleri-izle" to "Western",
-       
+        "western-filmleri-izle" to "Western"
     )
 
     data class Doc(val identifier: String, val title: String? = null)
@@ -81,7 +80,7 @@ class kultfimlerProvider : MainAPI() {
             val path = file.name.split("/").joinToString("/") { encode(it) }
             callback(newExtractorLink(name, file.name, "$mainUrl/download/$data/$path", ExtractorLinkType.VIDEO))
         }
-      item.files.filter { it.name.endsWith(".srt", true) || it.name.endsWith(".vtt", true) }
+        item.files.filter { it.name.endsWith(".srt", true) || it.name.endsWith(".vtt", true) }
             .forEach { file ->
                 val path = file.name.split("/").joinToString("/") { encode(it) }
                 subtitleCallback(newSubtitleFile(file.name, "$mainUrl/download/$data/$path"))
