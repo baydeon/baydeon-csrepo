@@ -4,24 +4,24 @@ import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
 import java.net.URLEncoder
 
-class ArsivProvider : MainAPI() {
-    override var mainUrl = "https://kultfilmler.net/"
-    override var name = "kültfilmler"
+class kultfimlerProvider : MainAPI() {
+    override var mainUrl = "https://kultfilmler.net"
+    override var name = "kultfilmler"
     override var lang = "tr"
     override val supportedTypes = setOf(TvType.Movie)
     override val hasMainPage = true
     override val mainPage = mainPageOf(
         "aksiyon-filmleri-izle" to "Aksiyon",
         "animasyon-filmleri-izle" to "Animasyon",
-        "belgesel-izle" to "Belgesel"
-        "bilim-kurgu-filmleri-izle" to "Bilim Kurgu"
-        "dram-filmleri-izle" to "Dram"
-        "komedi-filmleri-izle" to "Komedi"
-        "korku-filmleri-izle" to "Korku"
-        "romantik-filmleri-izle" to "Romantik"
-        "savas-filmleri-izle" to "Savaş"
-        "tarih-filmleri-izle" to "Tarih"
-        "western-filmleri-izle" to "Western"
+        "belgesel-izle" to "Belgesel",
+        "bilim-kurgu-filmleri-izle" to "Bilim Kurgu",
+        "dram-filmleri-izle" to "Dram",
+        "komedi-filmleri-izle" to "Komedi",
+        "korku-filmleri-izle" to "Korku",
+        "romantik-filmleri-izle" to "Romantik",
+        "savas-filmleri-izle" to "Savaş",
+        "tarih-filmleri-izle" to "Tarih",
+        "western-filmleri-izle" to "Western",
        
     )
 
