@@ -5,8 +5,8 @@ import com.lagradost.cloudstream3.plugins.CloudstreamPlugin
 import com.lagradost.cloudstream3.plugins.Plugin
 
 @CloudstreamPlugin
-class ArsivPlugin : Plugin() {
+class KultfilmlerPlugin : Plugin() {
     override fun load(context: Context) {
-        registerMainAPI(kultfilmlerProvider())
+        registerMainAPI(KultfilmlerProvider())
     }
 }
