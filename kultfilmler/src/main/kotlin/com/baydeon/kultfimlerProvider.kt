@@ -76,11 +76,49 @@ class KultfilmlerProvider : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
-        val doc = app.get(data).document
-        val iframeSrc = doc.selectFirst("iframe[src]")?.attr("abs:src")
-        if (!iframeSrc.isNullOrBlank()) {
-            loadExtractor(iframeSrc, data, subtitleCallback, callback)
-            return true
+        val headers = mapOf(
+            "Referer" to "$mainUrl/",
+            "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        )
+        val res = app.get(data, headers = headers)
+        val doc = res.document
+        val html = res.text
+
+        val iframeUrls = doc.select("iframe[src], iframe[data-src]")
+            .map { it.attr("abs:src").ifBlank { it.attr("abs:data-src") } }
+            .filter { it.isNotBlank() }
+            .distinct()
+
+        for (src in iframeUrls) {
+            loadExtractor(src, data, subtitleCallback, callback)
+        }
+
+        val m3u8Matches = Regex("""https?://[^\s"'<>\\]+(?:\.m3u8|master\.txt)[^\s"'<>\\]*""")
+            .findAll(html)
+            .map { it.value.replace("\\/", "/") }
+            .distinct()
+
+        for (streamUrl in m3u8Matches) {
+            M3u8Helper.generateM3u8(
+                name = this.name,
+                url = streamUrl,
+                referer = "$mainUrl/",
+                headers = headers
+            ).forEach(callback)
+        }
+
+        val playerMatches = Regex("""https?://vidpapi\.xyz/[^\s"'<>\\]+""")
+            .findAll(html)
+            .map { it.value.replace("\\/", "/") }
+            .distinct()
+
+        for (playerUrl in playerMatches) {
+            loadExtractor(playerUrl, data, subtitleCallback, callback)
+        }
+
+        return iframeUrls.isNotEmpty() || m3u8Matches.any() || playerMatches.any()
+    }
+
         }
         return false
     }
