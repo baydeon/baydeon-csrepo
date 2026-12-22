@@ -5,12 +5,12 @@ import com.lagradost.cloudstream3.utils.*
 import java.net.URLEncoder
 
 class ExampleProvider : MainAPI() {
-    override var mainUrl = "https://archive.org"
-    override var name = "Arsiv Filmleri"
-    override var lang = "en"
+    override var mainUrl = "https://kultfilmler.net/"
+    override var name = "kültfilmler"
+    override var lang = "tr"
     override val supportedTypes = setOf(TvType.Movie)
     override val hasMainPage = true
-    override val mainPage = mainPageOf("feature_films" to "Klasik Filmler")
+    override val mainPage = mainPageOf("feature_films" to "Ana Sayfa")
 
     data class Doc(val identifier: String, val title: String? = null)
     data class Docs(val docs: List<Doc>)
@@ -36,8 +36,17 @@ class ExampleProvider : MainAPI() {
         return newHomePageResponse(request.name, find("collection:${request.data} AND mediatype:movies", page))
     }
 
+    data class Wiki(val label: String? = null)
+    data class WikiResult(val search: List<Wiki> = emptyList())
+
     override suspend fun search(query: String): List<SearchResponse> {
-        return find("title:($query) AND collection:feature_films AND mediatype:movies", 1)
+        val url = "https://www.wikidata.org/w/api.php?action=wbsearchentities" +
+            "&search=${encode(query)}&language=tr&uselang=en&type=item&limit=5&format=json"
+        val english = app.get(url).parsedSafe<WikiResult>()?.search?.mapNotNull { it.label }.orEmpty()
+        val names = (listOf(query) + english).map { it.replace("\"", "") }.distinct().take(4)
+        return names.flatMap {
+            find("title:(\"$it\") AND collection:feature_films AND mediatype:movies", 1)
+        }.distinctBy { it.url }
     }
 
     override suspend fun load(url: String): LoadResponse? {
