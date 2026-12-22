@@ -12,9 +12,16 @@ class KultfilmlerProvider : MainAPI() {
     override val hasMainPage = true
     override val mainPage = mainPageOf(
         "$mainUrl/filmler/" to "Filmler",
-        "$mainUrl/kategori/aksiyon-filmleri-izle/" to "Aksiyon",
-        "$mainUrl/kategori/komedi-filmleri-izle/" to "Komedi",
-        "$mainUrl/kategori/dram-filmleri-izle/" to "Dram"
+        "$mainUrl/category/aksiyon-filmleri-izle/" to "Aksiyon",
+        "$mainUrl/category/animasyon-filmleri-izle/" to "Animasyon",
+        "$mainUrl/category/belgesel-filmleri-izle/" to "Belgesel",
+        "$mainUrl/category/dram-filmleri-izle/" to "Dram",
+        "$mainUrl/category/komedi-filmleri-izle/" to "Komedi",
+        "$mainUrl/category/korku-filmleri-izle/" to "Korku",
+        "$mainUrl/category/romantik-filmleri-izle/" to "Romantik",
+        "$mainUrl/category/savas-filmleri-izle/" to "Savaş",
+        "$mainUrl/category/tarih-filmleri-izle/" to "Tarih",
+        "$mainUrl/category/western-filmleri-izle/" to "Western",
     )
 
     data class Wiki(val label: String? = null)
