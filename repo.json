@@ -1,0 +1,8 @@
+{
+  "name": "Baydeon Repo",
+  "description": "Baydeon'un CloudStream eklentileri",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/baydeon/baydeon-csrepo/builds/plugins.json"
+  ]
+}

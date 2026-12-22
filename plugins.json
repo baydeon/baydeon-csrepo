@@ -1,0 +1,27 @@
+[
+    {
+        "fileHash": "sha256-dacf8b4961abe80b6f7749929c8c013a20d86624f4549ada3f9b9d8b422f4fa3",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/baydeon/baydeon-csrepo",
+        "fileSize": 13189,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "baydeon"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Documentary",
+            "OVA",
+            "Anime",
+            "Cartoon",
+            "AnimeMovie"
+        ],
+        "version": 1,
+        "internalName": "kultfilmler",
+        "description": "",
+        "url": "https://raw.githubusercontent.com/baydeon/baydeon-csrepo/builds/kultfilmler.cs3",
+        "name": "kultfilmler"
+    }
+]
